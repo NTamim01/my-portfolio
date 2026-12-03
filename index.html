@@ -4,154 +4,536 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Nasrullah Tamim — Web Developer | IT Support</title>
-  <meta name="description" content="Portfolio of Nasrullah Tamim, a Computer Science and Engineering graduate interested in web development and IT support." />
+  <meta name="description" content="Portfolio of Nasrullah Tamim, IT Support Engineer at ASH DEVS and Computer Science and Engineering graduate building responsive web applications, Flutter mobile apps, and reliable IT support solutions." />
+  <meta name="theme-color" content="#0A0A0A" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="container">
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-bar"></span></div>
 
-    <!-- NAV -->
-    <header class="nav">
-      <a href="#top" class="logo">Nasrullah Tamim</a>
-      <nav class="nav-links">
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-        <a href="#contact" class="btn">Let’s talk <span aria-hidden="true">↗</span></a>
+  <!-- NAVIGATION BAR -->
+  <header class="site-header" id="site-header">
+    <div class="container">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#top" class="brand" aria-label="Nasrullah Tamim home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <rect x="1.5" y="1.5" width="33" height="33" rx="10" stroke="currentColor" stroke-width="1.8" opacity="0.3" />
+              <path d="M10 24V12L18 22V12M22 12H27M24.5 12V24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="logo">Nasrullah Tamim</span>
+        </a>
+
+        <ul class="nav-center" role="list">
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#toolkit" class="nav-link">Skills</a></li>
+          <li><a href="#education" class="nav-link">Experience</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="#contact" class="btn btn-nav">
+            <span>Let’s talk</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+        </div>
       </nav>
-    </header>
 
-    <main id="top">
+      <!-- Mobile Navigation Drawer -->
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <a href="#services" class="mobile-link">Services</a>
+        <a href="#projects" class="mobile-link">Projects</a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#toolkit" class="mobile-link">Skills</a>
+        <a href="#education" class="mobile-link">Experience &amp; Education</a>
+        <a href="#contact" class="btn mobile-cta">Let’s talk <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
 
-      <!-- HERO -->
-      <section class="hero">
-        <div class="hero-text">
-          <span class="badge"><i></i>WEB DEVELOPER | IT SUPPORT</span>
-          <h1>Nasrullah Tamim.<br /><em>Web developer.</em></h1>
-          <p class="lead">
-            Computer Science and Engineering graduate interested in web development and IT support.<br />
-            Building academic and personal projects while learning new technologies.
-          </p>
-        </div>
+  <main id="top">
+    <!-- HERO SECTION (#FFFFFF) -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero" aria-labelledby="hero-title">
+          <div class="hero-text">
+            <span class="badge hero-stagger" style="--d:0">
+              <i aria-hidden="true"></i>
+              <span>WEB DEVELOPER | IT SUPPORT</span>
+            </span>
 
-        <div class="hero-photo">
-         <!-- <span class="tiny">YOUR PHOTO HERE</span> -->
-          <!-- Apni photo dite chaile: photo.jpg naame file folder e rekhe dile eta dekhabe -->
-          <div class="arch">
-            <img src="PP.png" alt="Nasrullah Tamim" onerror="this.remove()" />
+            <h1 id="hero-title" class="hero-stagger" style="--d:1">
+              <span class="line-mask"><span>Nasrullah Tamim.</span></span>
+              <span class="line-mask"><span><em>Web Developer.</em></span></span>
+            </h1>
+
+            <p class="lead hero-stagger" style="--d:2">
+              IT Support Engineer at <a href="https://ashdevs.com" target="_blank" rel="noopener" class="inline-link">ASH DEVS</a> and Computer Science &amp; Engineering graduate—delivering dependable IT operations, technical troubleshooting, and modern web &amp; Flutter applications from Chattogram, Bangladesh.
+            </p>
+
+            <div class="hero-cta-row hero-stagger" style="--d:3">
+              <a href="#contact" class="btn">
+                <span>Let’s talk</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href="#projects" class="btn-secondary">
+                <span>See selected work</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+
+            <div class="hero-metrics hero-stagger" style="--d:4">
+              <div class="metric">
+                <span class="metric-val">ASH DEVS</span>
+                <span class="metric-lbl">IT Support Engineer · Present</span>
+              </div>
+              <div class="metric">
+                <span class="metric-val">B.Sc. CSE</span>
+                <span class="metric-lbl">IIUC Graduate ’26</span>
+              </div>
+              <div class="metric">
+                <span class="metric-val">Web &amp; App</span>
+                <span class="metric-lbl">React · Next · Flutter</span>
+              </div>
+            </div>
           </div>
-        
-          <a href="#projects" class="explore">Explore my projects <span aria-hidden="true">↓</span></a>
-        </div>
-      </section>
 
-      <!-- PROJECTS -->
-      <section id="projects" class="section">
+          <div class="hero-photo hero-stagger" style="--d:2">
+            <div class="arch-frame">
+              <div class="arch">
+                <img src="PP.png" alt="Nasrullah Tamim" onerror="this.remove()" />
+              </div>
+              <div class="photo-chip">
+                <span class="chip-dot" aria-hidden="true"></span>
+                <span>IT Support Engineer · ASH DEVS</span>
+              </div>
+            </div>
+            <a href="#projects" class="explore">Explore my projects <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE CAPABILITIES ACCORDION (#FFFFFF) -->
+    <section id="services" class="section hww" aria-labelledby="services-heading">
+      <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">ACADEMIC &amp; PERSONAL DEVELOPMENT</span>
-            <h2>Selected projects</h2>
+            <span class="eyebrow">HOW I CAN HELP</span>
+            <h2 id="services-heading" class="split-letters">Core capabilities</h2>
           </div>
-          <span class="count">01 — 03</span>
+          <span class="count">03 DISCIPLINES</span>
         </div>
 
-        <div class="cards">
-          <article class="card card-green reveal">
-            <span class="eyebrow">01 / MOBILE DEVELOPMENT</span>
-            <h3>Flutter Mobile<br />Application</h3>
-            <span class="stack">Flutter · Dart</span>
-            <hr />
-            <p>Developed a mobile application using Flutter and Dart.</p>
-            <ul>
-              <li>REST API integration</li>
-              <li>CRUD operations</li>
-              <li>Local caching &amp; pagination</li>
-            </ul>
+        <div class="hww-list" role="region" aria-label="Core capabilities">
+          <!-- Item 01 -->
+          <article class="hww-row is-open" data-hww-row>
+            <span class="hww-bar" aria-hidden="true"></span>
+            <button type="button" class="hww-trigger" aria-expanded="true" aria-controls="hww-panel-1">
+              <span class="hww-index">01</span>
+              <span class="hww-name">Web &amp; Frontend Engineering</span>
+              <span class="hww-tag">React · Next.js · UI</span>
+              <span class="hww-pm" aria-hidden="true"></span>
+            </button>
+            <div class="hww-drawer" id="hww-panel-1">
+              <div>
+                <div class="hww-detail">
+                  <figure class="hww-fig" aria-hidden="true">
+                    <svg viewBox="0 0 180 120">
+                      <rect class="l" x="14" y="16" width="152" height="88" rx="10" />
+                      <line class="l" x1="14" y1="36" x2="166" y2="36" />
+                      <circle class="f" cx="28" cy="26" r="2.5" />
+                      <circle class="l" cx="38" cy="26" r="2.5" />
+                      <circle class="l" cx="48" cy="26" r="2.5" />
+                      <rect class="h plate" x="28" y="48" width="54" height="42" rx="6" />
+                      <line class="h" x1="94" y1="54" x2="148" y2="54" />
+                      <line class="l" x1="94" y1="66" x2="138" y2="66" />
+                      <line class="l" x1="94" y1="78" x2="128" y2="78" />
+                    </svg>
+                  </figure>
+                  <div>
+                    <p class="hww-fit">For responsive websites, dashboards, and component-driven interfaces.</p>
+                    <ul class="hww-bullets">
+                      <li>Reusable React.js &amp; Next.js component architecture</li>
+                      <li>Semantic HTML5, modern CSS3 layouts &amp; ES6+ interactivity</li>
+                      <li>REST API integration with clean loading and error states</li>
+                      <li>Mobile-first responsiveness &amp; accessibility best practices</li>
+                    </ul>
+                    <a href="#contact" class="hww-cta">Discuss a web project <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </article>
 
-          <article class="card card-peach reveal">
-            <span class="eyebrow">02 / WEB DEVELOPMENT</span>
-            <h3>React.js Web<br />Application</h3>
-            <span class="stack">React.js · JavaScript</span>
-            <hr />
-            <p>Developed a web application using React.js and JavaScript.</p>
-            <ul>
-              <li>Component-based development</li>
-              <li>Reusable UI components</li>
-            </ul>
+          <!-- Item 02 -->
+          <article class="hww-row" data-hww-row>
+            <span class="hww-bar" aria-hidden="true"></span>
+            <button type="button" class="hww-trigger" aria-expanded="false" aria-controls="hww-panel-2">
+              <span class="hww-index">02</span>
+              <span class="hww-name">Flutter Mobile Development</span>
+              <span class="hww-tag">Flutter · Dart · APIs</span>
+              <span class="hww-pm" aria-hidden="true"></span>
+            </button>
+            <div class="hww-drawer" id="hww-panel-2">
+              <div>
+                <div class="hww-detail">
+                  <figure class="hww-fig" aria-hidden="true">
+                    <svg viewBox="0 0 180 120">
+                      <rect class="l" x="62" y="10" width="56" height="100" rx="10" />
+                      <line class="l" x1="82" y1="18" x2="98" y2="18" />
+                      <rect class="h plate" x="72" y="28" width="36" height="26" rx="4" />
+                      <line class="h" x1="72" y1="64" x2="108" y2="64" />
+                      <line class="l" x1="72" y1="74" x2="100" y2="74" />
+                      <rect class="f" x="72" y="86" width="36" height="12" rx="6" />
+                    </svg>
+                  </figure>
+                  <div>
+                    <p class="hww-fit">For cross-platform Android &amp; iOS apps backed by structured data flows.</p>
+                    <ul class="hww-bullets">
+                      <li>Clean Flutter widget trees &amp; intuitive mobile navigation</li>
+                      <li>End-to-end CRUD workflows connected to RESTful APIs</li>
+                      <li>Local caching strategies &amp; smooth paginated lists</li>
+                      <li>Trained via university-certified IIUC Flutter curriculum</li>
+                    </ul>
+                    <a href="#contact" class="hww-cta">Talk about a mobile app <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </article>
 
-          <article class="card card-sage reveal">
-            <span class="eyebrow">03 / FRONTEND DEVELOPMENT</span>
-            <h3>HTML, CSS, and<br />JavaScript Project</h3>
-            <span class="stack">HTML · CSS · JavaScript</span>
-            <hr />
-            <p>Designed and developed a website using HTML, CSS, and JavaScript.</p>
-            <ul>
-              <li>Webpage structure &amp; styling</li>
-              <li>Layout &amp; interactive features</li>
-            </ul>
+          <!-- Item 03 -->
+          <article class="hww-row" data-hww-row>
+            <span class="hww-bar" aria-hidden="true"></span>
+            <button type="button" class="hww-trigger" aria-expanded="false" aria-controls="hww-panel-3">
+              <span class="hww-index">03</span>
+              <span class="hww-name">Practical IT Support &amp; Systems</span>
+              <span class="hww-tag">Hardware · Network · Ops</span>
+              <span class="hww-pm" aria-hidden="true"></span>
+            </button>
+            <div class="hww-drawer" id="hww-panel-3">
+              <div>
+                <div class="hww-detail">
+                  <figure class="hww-fig" aria-hidden="true">
+                    <svg viewBox="0 0 180 120">
+                      <circle class="l" cx="50" cy="60" r="24" />
+                      <circle class="h lens" cx="50" cy="60" r="10" />
+                      <circle class="l" cx="130" cy="36" r="16" />
+                      <circle class="l" cx="130" cy="84" r="16" />
+                      <line class="h" x1="74" y1="54" x2="114" y2="40" />
+                      <line class="h" x1="74" y1="66" x2="114" y2="80" />
+                    </svg>
+                  </figure>
+                  <div>
+                    <p class="hww-fit">For teams needing fast troubleshooting, setup reliability, and user support.</p>
+                    <ul class="hww-bullets">
+                      <li>Hardware &amp; software diagnostics and fault isolation</li>
+                      <li>OS provisioning, workstation setup &amp; software deployment</li>
+                      <li>Basic network troubleshooting, connectivity &amp; router checks</li>
+                      <li>Clear, patient end-user guidance and issue documentation</li>
+                    </ul>
+                    <a href="#contact" class="hww-cta">Request IT support <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ABOUT -->
-      <section id="about" class="about reveal">
-        <div class="about-left">
-          <span class="eyebrow">A LITTLE ABOUT ME</span>
-          <h2>Web development.<br />Practical IT support.</h2>
-          <span class="place">Chattogram, Bangladesh</span>
+    <!-- PROJECTS SECTION (#F5F7FA Secondary Background + #FFFFFF Cards) -->
+    <section id="projects" class="section-band-gray fzt" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-head projects-head">
+          <div>
+            <span class="eyebrow">ACADEMIC &amp; PERSONAL DEVELOPMENT</span>
+            <h2 id="projects-heading" class="split-letters">Selected projects</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">All <small>03</small></button>
+            <button type="button" class="filter-pill" data-filter="mobile" role="tab" aria-selected="false">Mobile</button>
+            <button type="button" class="filter-pill" data-filter="web" role="tab" aria-selected="false">React / Web</button>
+            <button type="button" class="filter-pill" data-filter="frontend" role="tab" aria-selected="false">Frontend</button>
+          </div>
         </div>
-        <p class="about-right">
-          I’m a Computer Science and Engineering graduate with experience working on academic and personal
-          development projects. I’m interested in supporting users, troubleshooting common technical issues,
-          learning new technologies, and contributing to web development and IT support tasks.
-        </p>
-      </section>
 
-      <!-- TOOLKIT -->
-      <section class="section">
-        <span class="eyebrow">TOOLS &amp; TECHNOLOGIES</span>
-        <h2>My technical toolkit</h2>
+        <div class="fzt-grid">
+          <!-- Project 01: Flutter Mobile -->
+          <article class="fzt-tile reveal" data-category="mobile" data-project="flutter">
+            <div class="fzt-content">
+              <div class="fzt-top">
+                <span class="fzt-cat">01 / MOBILE DEVELOPMENT</span>
+                <span class="fzt-stack">Flutter · Dart</span>
+              </div>
+              <div class="fzt-bottom">
+                <h3>Flutter Mobile<br />Application</h3>
+                <p>Cross-platform mobile experience built with REST API integration, full CRUD operations, local caching, and smooth pagination.</p>
+                <ul class="fzt-points">
+                  <li>REST API integration</li>
+                  <li>CRUD operations</li>
+                  <li>Local caching &amp; pagination</li>
+                </ul>
+                <button type="button" class="tile-action" data-open-modal="flutter">
+                  Inspect architecture <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="fzt-frame frame-phone" aria-hidden="true">
+              <div class="mock-bar">
+                <span></span><span></span><span></span>
+                <small>flutter_app.dart</small>
+              </div>
+              <div class="mock-body">
+                <div class="mock-pill">GET /api/v1/items?page=1</div>
+                <div class="mock-card-row">
+                  <div class="mock-dot"></div>
+                  <div class="mock-lines"><span></span><span class="short"></span></div>
+                </div>
+                <div class="mock-card-row">
+                  <div class="mock-dot"></div>
+                  <div class="mock-lines"><span></span><span class="short"></span></div>
+                </div>
+                <div class="mock-card-row">
+                  <div class="mock-dot"></div>
+                  <div class="mock-lines"><span></span><span class="short"></span></div>
+                </div>
+                <div class="mock-footer-tag">Cached · 200 OK</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02: React.js Web -->
+          <article class="fzt-tile reveal" data-category="web" data-project="react">
+            <div class="fzt-content">
+              <div class="fzt-top">
+                <span class="fzt-cat">02 / WEB DEVELOPMENT</span>
+                <span class="fzt-stack">React.js · JavaScript</span>
+              </div>
+              <div class="fzt-bottom">
+                <h3>React.js Web<br />Application</h3>
+                <p>Modular single-page application structured around reusable UI components, predictable state, and clean user flows.</p>
+                <ul class="fzt-points">
+                  <li>Component-based development</li>
+                  <li>Reusable UI components</li>
+                  <li>Responsive layout system</li>
+                </ul>
+                <button type="button" class="tile-action" data-open-modal="react">
+                  Inspect architecture <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="fzt-frame frame-browser" aria-hidden="true">
+              <div class="mock-bar">
+                <span></span><span></span><span></span>
+                <small>App.jsx</small>
+              </div>
+              <div class="mock-body">
+                <div class="mock-grid-2">
+                  <div class="mock-stat"><strong>&lt;Card /&gt;</strong><span>Reusable UI</span></div>
+                  <div class="mock-stat"><strong>useState</strong><span>Reactive state</span></div>
+                </div>
+                <div class="mock-chart">
+                  <i style="height:45%"></i><i style="height:75%"></i><i style="height:58%"></i><i style="height:92%"></i><i style="height:68%"></i>
+                </div>
+                <div class="mock-footer-tag">React 18 · Modular</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 03: HTML/CSS/JS Frontend -->
+          <article class="fzt-tile tile-wide reveal" data-category="frontend" data-project="frontend">
+            <div class="fzt-content">
+              <div class="fzt-top">
+                <span class="fzt-cat">03 / FRONTEND DEVELOPMENT</span>
+                <span class="fzt-stack">HTML · CSS · JavaScript</span>
+              </div>
+              <div class="fzt-bottom">
+                <h3>HTML, CSS &amp; JavaScript<br />Interactive Web Project</h3>
+                <p>Hand-crafted responsive website built from the ground up with semantic markup, custom CSS grid/flex systems, and vanilla JavaScript DOM interactions.</p>
+                <ul class="fzt-points">
+                  <li>Semantic webpage structure &amp; styling</li>
+                  <li>Responsive layout &amp; interactive features</li>
+                  <li>Lightweight, zero-dependency delivery</li>
+                </ul>
+                <button type="button" class="tile-action" data-open-modal="frontend">
+                  Inspect architecture <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="fzt-frame frame-browser" aria-hidden="true">
+              <div class="mock-bar">
+                <span></span><span></span><span></span>
+                <small>index.html · style.css</small>
+              </div>
+              <div class="mock-body">
+                <div class="mock-hero-box">
+                  <span class="mock-badge">SEMANTIC DOM</span>
+                  <div class="mock-lines"><span style="width:76%"></span><span style="width:54%"></span></div>
+                </div>
+                <div class="mock-grid-3">
+                  <div></div><div></div><div></div>
+                </div>
+                <div class="mock-footer-tag">Vanilla JS · 100% Responsive</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="fzt-status-bar">
+          <span id="project-counter">Showing 3 of 3 projects</span>
+          <a href="https://github.com/NTamim01" target="_blank" rel="noopener" class="github-link">
+            View repositories on GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & SKILLS SECTION (#FFFFFF) -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about reveal">
+          <div class="about-left">
+            <span class="eyebrow">A LITTLE ABOUT ME</span>
+            <h2 id="about-heading">Web development.<br />Practical IT support.</h2>
+            <span class="place">
+              <span class="place-dot" aria-hidden="true"></span>
+              Chattogram, Bangladesh
+            </span>
+          </div>
+          <div class="about-right">
+            <p>
+              I currently work as an <strong>IT Support Engineer at ASH DEVS</strong>, supporting daily technical operations, hardware/software troubleshooting, workstation provisioning, and network reliability.
+            </p>
+            <p>
+              As a Computer Science and Engineering graduate, I bridge hands-on IT support with modern frontend and mobile development—building clean interfaces and applications across React, Next.js, Node.js, Python, and Flutter.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS / TOOLKIT (#FFFFFF) -->
+    <section id="toolkit" class="section" aria-labelledby="toolkit-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">TOOLS &amp; TECHNOLOGIES</span>
+            <h2 id="toolkit-heading" class="split-letters">My technical toolkit</h2>
+          </div>
+          <span class="count">FULL-STACK &amp; OPS</span>
+        </div>
 
         <div class="toolkit">
           <div class="tool reveal">
-            <h4>Frontend</h4>
-            <p>HTML5 · CSS3 · JavaScript (ES6+)<br />React.js · Next.js<br />Responsive Web Design</p>
+            <div class="tool-head">
+              <span class="tool-icon" aria-hidden="true">◈</span>
+              <h4>Frontend</h4>
+            </div>
+            <div class="pill-group">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript (ES6+)</span><span>React.js</span><span>Next.js</span><span>Responsive UI</span>
+            </div>
           </div>
+
           <div class="tool reveal">
-            <h4>Backend</h4>
-            <p>Node.js · Python<br />REST API Integration · JSON</p>
+            <div class="tool-head">
+              <span class="tool-icon" aria-hidden="true">⬡</span>
+              <h4>Backend &amp; Data</h4>
+            </div>
+            <div class="pill-group">
+              <span>Node.js</span><span>Python</span><span>REST APIs</span><span>JSON</span>
+            </div>
           </div>
+
           <div class="tool reveal">
-            <h4>Mobile development</h4>
-            <p>Flutter · Dart</p>
+            <div class="tool-head">
+              <span class="tool-icon" aria-hidden="true">◇</span>
+              <h4>Mobile Development</h4>
+            </div>
+            <div class="pill-group">
+              <span>Flutter</span><span>Dart</span><span>Local Caching</span><span>Pagination</span>
+            </div>
           </div>
+
           <div class="tool reveal">
-            <h4>Tools</h4>
-            <p>Git · GitHub · VS Code · Remix IDE</p>
+            <div class="tool-head">
+              <span class="tool-icon" aria-hidden="true">⌘</span>
+              <h4>Developer Tools</h4>
+            </div>
+            <div class="pill-group">
+              <span>Git</span><span>GitHub</span><span>VS Code</span><span>Remix IDE</span>
+            </div>
           </div>
+
           <div class="tool tool-wide reveal">
-            <h4>IT support</h4>
-            <p>Basic Hardware/Software Troubleshooting<br />Software Installation · Basic Network Troubleshooting</p>
+            <div class="tool-head">
+              <span class="tool-icon" aria-hidden="true">⚙</span>
+              <h4>IT Support &amp; Infrastructure</h4>
+            </div>
+            <div class="pill-group">
+              <span>Hardware Troubleshooting</span><span>Software Diagnostics</span><span>OS &amp; Software Installation</span><span>Basic Network Troubleshooting</span><span>User Support</span>
+            </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- TRAINING -->
-      <section class="section">
-        <span class="eyebrow">LEARNING &amp; EXPERIENCE</span>
-        <h2>Training &amp; education</h2>
+    <!-- EXPERIENCE, TRAINING & EDUCATION (#FFFFFF) -->
+    <section id="education" class="section" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">WORK, TRAINING &amp; ACADEMICS</span>
+            <h2 id="education-heading" class="split-letters">Experience &amp; education</h2>
+          </div>
+          <span class="count">2018 — PRESENT</span>
+        </div>
+
+        <article class="exp-card reveal">
+          <div class="exp-left">
+            <span class="eyebrow">CURRENT POSITION · PRESENT</span>
+            <h3>IT Support Engineer</h3>
+            <a href="https://ashdevs.com" target="_blank" rel="noopener" class="exp-company">
+              ASH DEVS · Chattogram, Bangladesh <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="exp-right">
+            <p>
+              Providing practical IT support and technical operations assistance across software, hardware, and network environments.
+            </p>
+            <ul class="exp-tags">
+              <li>Hardware &amp; Software Troubleshooting</li>
+              <li>OS &amp; Workstation Setup</li>
+              <li>Network Diagnostics</li>
+              <li>User &amp; Team Technical Support</li>
+            </ul>
+          </div>
+        </article>
 
         <div class="edu-grid">
           <article class="training reveal">
-            <span class="eyebrow">TRAINING / 2026</span>
+            <div class="training-top">
+              <span class="eyebrow">CERTIFIED TRAINING / 2026</span>
+              <span class="training-badge">IIUC</span>
+            </div>
             <h3>Flutter Development Training</h3>
             <span class="org">International Islamic University Chittagong (IIUC)</span>
-            <p>Completed a university-provided Flutter Development Course.</p>
-            <p>Gained practical experience in building mobile app interfaces and developing applications using Flutter and Dart.</p>
+            <p>Completed a university-provided Flutter Development Course focused on practical mobile engineering.</p>
+            <p>Gained hands-on experience designing clean mobile app interfaces, integrating REST APIs, and shipping structured Dart applications.</p>
           </article>
 
           <div class="edu-list reveal">
@@ -178,38 +560,135 @@
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- CONTACT -->
-      <section id="contact" class="contact">
+    <!-- CONTACT SECTION (#FFFFFF) -->
+    <section id="contact" class="start-project-wrap" aria-labelledby="start-heading">
+      <div class="container">
+        <div class="start-project">
+          <div class="sp-left">
+            <span class="eyebrow">WEB DEVELOPMENT &amp; IT SUPPORT</span>
+            <h2 id="start-heading" class="sp-title">
+              Ready to work <em>together?</em>
+            </h2>
+            <p class="sp-sub">Available for web development projects, IT support collaboration, and technical consulting.</p>
+            <div class="sp-cta-row">
+              <a href="mailto:nasrullahtamim@gmail.com" class="btn">
+                <span>Email me</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <button type="button" id="copy-email-btn" class="btn-secondary">Copy email</button>
+            </div>
+            <p id="form-feedback" class="sp-feedback" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="sp-direct-card reveal">
+            <a href="mailto:nasrullahtamim@gmail.com" class="sp-contact-link">
+              <span class="eyebrow">EMAIL</span>
+              <span class="serif">nasrullahtamim@gmail.com</span>
+            </a>
+            <a href="tel:+8801916072059" class="sp-contact-link">
+              <span class="eyebrow">PHONE</span>
+              <span>+88 01916072059</span>
+            </a>
+            <a href="https://github.com/NTamim01" target="_blank" rel="noopener" class="sp-contact-link">
+              <span class="eyebrow">GITHUB</span>
+              <span>github.com/NTamim01 ↗</span>
+            </a>
+            <div class="sp-contact-meta">
+              <span class="eyebrow">LOCATION</span>
+              <span>Chattogram, Bangladesh</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (#14213D Deep Navy, #F8FAFC Text, #93C5FD Links) -->
+  <footer class="footer">
+    <div class="container">
+      <div class="ft-grid">
+        <div class="ft-brand-col">
+          <a href="#top" class="ft-logo serif">Nasrullah Tamim</a>
+          <p class="ft-bio">
+            IT Support Engineer at ASH DEVS &amp; CSE graduate from Chattogram building responsive web applications, Flutter mobile apps, and reliable IT systems.
+          </p>
+        </div>
+
         <div>
-          <span class="eyebrow">WEB DEVELOPMENT &amp; IT SUPPORT</span>
-          <h2 class="big">Let’s connect.</h2>
-          <p>Interested in web development and IT support tasks.</p>
-          <p>Chattogram, Bangladesh</p>
+          <span class="ft-heading">Quick links</span>
+          <ul class="ft-links">
+            <li><a href="#top">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#toolkit">Skills</a></li>
+            <li><a href="#education">Experience</a></li>
+          </ul>
         </div>
-        <div class="contact-list">
-          <div>
-            <span class="eyebrow">EMAIL</span>
-            <a href="mailto:nasrullahtamim@gmail.com" class="serif">nasrullahtamim@gmail.com</a>
-          </div>
-          <div>
-            <span class="eyebrow">PHONE</span>
-            <a href="tel:+8801916072059">+88 01916072059</a>
-          </div>
-          <div>
-            <span class="eyebrow">GITHUB</span>
-            <a href="https://github.com/NTamim01" target="_blank" rel="noopener">github.com/NTamim01</a>
-          </div>
-        </div>
-      </section>
-    </main>
 
-    <footer class="footer">
-      <span class="logo">Nasrullah Tamim</span>
-      <span class="tiny">© <span id="year">2026</span> Nasrullah Tamim</span>
-      <span class="tiny">Web Developer | IT Support</span>
-    </footer>
+        <div>
+          <span class="ft-heading">Capabilities</span>
+          <ul class="ft-links">
+            <li><a href="#services">Frontend Engineering</a></li>
+            <li><a href="#services">React.js &amp; Next.js</a></li>
+            <li><a href="#services">Flutter Mobile Apps</a></li>
+            <li><a href="#services">REST API Integration</a></li>
+            <li><a href="#services">IT &amp; Network Support</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="ft-heading">Contact</span>
+          <ul class="ft-links">
+            <li>Chattogram, Bangladesh</li>
+            <li><a href="tel:+8801916072059">+88 01916072059</a></li>
+            <li><a href="mailto:nasrullahtamim@gmail.com">nasrullahtamim@gmail.com</a></li>
+          </ul>
+          <div class="ft-socials">
+            <a href="https://github.com/NTamim01" target="_blank" rel="noopener" class="ft-soc" aria-label="GitHub">
+              GitHub ↗
+            </a>
+            <a href="mailto:nasrullahtamim@gmail.com" class="ft-soc" aria-label="Email">
+              Email ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ft-bottom">
+        <span>© <span id="year">2026</span> Nasrullah Tamim. All rights reserved.</span>
+        <span>IT Support Engineer @ ASH DEVS · Web Developer · Chattogram, BD</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT ARCHITECTURE MODAL -->
+  <div class="modal-backdrop" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" id="modal-eyebrow">PROJECT DETAILS</span>
+          <h3 id="modal-title">Project Title</h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <span class="modal-stack" id="modal-stack"></span>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-box">
+        <span class="eyebrow">KEY HIGHLIGHTS</span>
+        <ul id="modal-points"></ul>
+      </div>
+      <div class="modal-foot">
+        <a href="https://github.com/NTamim01" target="_blank" rel="noopener" class="btn">
+          <span>Explore on GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="#contact" class="btn-secondary modal-discuss">Discuss similar build →</a>
+      </div>
+    </div>
   </div>
 
   <script src="script.js"></script>

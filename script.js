@@ -1,21 +1,245 @@
 // Footer year
-document.getElementById("year").textContent = new Date().getFullYear();
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// Scroll reveal
-const items = document.querySelectorAll(".reveal");
+// Scroll progress bar & sticky header state
+const scrollBar = document.getElementById("scroll-bar");
+const siteHeader = document.getElementById("site-header");
+
+function onScroll() {
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+  if (scrollBar) scrollBar.style.transform = `scaleX(${progress})`;
+  if (siteHeader) siteHeader.classList.toggle("is-scrolled", window.scrollY > 16);
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+// Mobile navigation drawer
+const navToggle = document.getElementById("nav-toggle");
+const mobileMenu = document.getElementById("mobile-menu");
+
+if (navToggle && mobileMenu) {
+  navToggle.addEventListener("click", () => {
+    const isOpen = navToggle.getAttribute("aria-expanded") === "true";
+    navToggle.setAttribute("aria-expanded", String(!isOpen));
+    mobileMenu.hidden = isOpen;
+  });
+
+  mobileMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navToggle.setAttribute("aria-expanded", "false");
+      mobileMenu.hidden = true;
+    });
+  });
+}
+
+// Active nav link highlight on scroll
+const sections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll(".nav-link");
+if ("IntersectionObserver" in window && sections.length) {
+  const navIO = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute("id");
+          navLinks.forEach((l) => {
+            l.classList.toggle("is-active", l.getAttribute("href") === `#${id}`);
+          });
+        }
+      });
+    },
+    { rootMargin: "-35% 0px -55% 0px" }
+  );
+  sections.forEach((sec) => navIO.observe(sec));
+}
+
+// Split-letter masked reveal headings (inspired by ashdevs.com .wedo-letter)
+document.querySelectorAll(".split-letters").forEach((heading) => {
+  const text = heading.textContent.trim();
+  heading.setAttribute("aria-label", text);
+  heading.textContent = "";
+  let idx = 0;
+
+  text.split("").forEach((char) => {
+    if (char === " ") {
+      heading.appendChild(document.createTextNode(" "));
+      return;
+    }
+    const wrap = document.createElement("span");
+    wrap.className = "letter-wrap";
+    wrap.setAttribute("aria-hidden", "true");
+
+    const inner = document.createElement("span");
+    inner.className = "letter-inner";
+    inner.style.setProperty("--i", idx++);
+    inner.textContent = char;
+
+    wrap.appendChild(inner);
+    heading.appendChild(wrap);
+  });
+});
+
+// Scroll reveal observer for .reveal, .split-letters, and .start-project
+const revealTargets = document.querySelectorAll(".reveal, .split-letters, .start-project");
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) {
-          e.target.classList.add("in");
+          e.target.classList.add(e.target.classList.contains("reveal") ? "in" : "is-in");
           io.unobserve(e.target);
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.14 }
   );
-  items.forEach((el) => io.observe(el));
+  revealTargets.forEach((el) => io.observe(el));
 } else {
-  items.forEach((el) => el.classList.add("in"));
+  revealTargets.forEach((el) => el.classList.add("in", "is-in"));
+}
+
+// Interactive Capabilities Accordion (inspired by ashdevs.com .hww)
+const hwwRows = document.querySelectorAll("[data-hww-row]");
+hwwRows.forEach((row) => {
+  const trigger = row.querySelector(".hww-trigger");
+  if (!trigger) return;
+
+  trigger.addEventListener("click", () => {
+    const currentlyOpen = row.classList.contains("is-open");
+    hwwRows.forEach((r) => {
+      r.classList.remove("is-open");
+      const btn = r.querySelector(".hww-trigger");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    });
+
+    if (!currentlyOpen) {
+      row.classList.add("is-open");
+      trigger.setAttribute("aria-expanded", "true");
+    }
+  });
+});
+
+// Project category filtering
+const filterPills = document.querySelectorAll(".filter-pill");
+const fztGrid = document.querySelector(".fzt-grid");
+const projectTiles = document.querySelectorAll(".fzt-tile");
+const projectCounter = document.getElementById("project-counter");
+
+filterPills.forEach((pill) => {
+  pill.addEventListener("click", () => {
+    const filter = pill.getAttribute("data-filter");
+    filterPills.forEach((p) => {
+      const active = p === pill;
+      p.classList.toggle("is-active", active);
+      p.setAttribute("aria-selected", String(active));
+    });
+
+    if (fztGrid) fztGrid.classList.toggle("is-filtered", filter !== "all");
+
+    let visibleCount = 0;
+    projectTiles.forEach((tile) => {
+      const match = filter === "all" || tile.getAttribute("data-category") === filter;
+      tile.classList.toggle("is-hidden", !match);
+      if (match) visibleCount++;
+    });
+
+    if (projectCounter) {
+      projectCounter.textContent = `Showing ${visibleCount} of ${projectTiles.length} projects`;
+    }
+  });
+});
+
+// Project Architecture Modal
+const PROJECT_DATA = {
+  flutter: {
+    eyebrow: "01 / MOBILE DEVELOPMENT",
+    title: "Flutter Mobile Application",
+    stack: "Flutter · Dart · REST API",
+    desc: "Developed a cross-platform mobile application using Flutter and Dart with clean state separation, structured API handling, and responsive mobile layouts.",
+    points: [
+      "Integrated external REST APIs with structured model serialization and error states.",
+      "Implemented full CRUD (Create, Read, Update, Delete) operations.",
+      "Added local caching and paginated list loading for smoother offline/low-network performance."
+    ]
+  },
+  react: {
+    eyebrow: "02 / WEB DEVELOPMENT",
+    title: "React.js Web Application",
+    stack: "React.js · JavaScript (ES6+)",
+    desc: "Built an interactive single-page web application using React.js and modern JavaScript, emphasizing clean component composition and maintainability.",
+    points: [
+      "Engineered modular, component-based UI architecture.",
+      "Created reusable UI components for consistent styling and rapid feature iteration.",
+      "Managed interactive UI state and responsive viewports cleanly."
+    ]
+  },
+  frontend: {
+    eyebrow: "03 / FRONTEND DEVELOPMENT",
+    title: "HTML, CSS & JavaScript Project",
+    stack: "HTML5 · CSS3 · Vanilla JavaScript",
+    desc: "Designed and developed a responsive website from scratch using semantic HTML, structured CSS layout systems, and vanilla JavaScript interactivity.",
+    points: [
+      "Crafted semantic, accessible HTML5 document structure.",
+      "Styled responsive grids, typography hierarchy, and smooth interactive transitions.",
+      "Implemented lightweight vanilla JavaScript features with zero external dependencies."
+    ]
+  }
+};
+
+const modal = document.getElementById("project-modal");
+const modalClose = document.getElementById("modal-close");
+
+function closeModal() {
+  if (modal) modal.hidden = true;
+}
+
+document.querySelectorAll("[data-open-modal]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const key = btn.getAttribute("data-open-modal");
+    const data = PROJECT_DATA[key];
+    if (!data || !modal) return;
+
+    document.getElementById("modal-eyebrow").textContent = data.eyebrow;
+    document.getElementById("modal-title").textContent = data.title;
+    document.getElementById("modal-stack").textContent = data.stack;
+    document.getElementById("modal-desc").textContent = data.desc;
+
+    const list = document.getElementById("modal-points");
+    list.innerHTML = "";
+    data.points.forEach((pt) => {
+      const li = document.createElement("li");
+      li.textContent = pt;
+      list.appendChild(li);
+    });
+
+    modal.hidden = false;
+    if (modalClose) modalClose.focus();
+  });
+});
+
+if (modalClose) modalClose.addEventListener("click", closeModal);
+if (modal) {
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+  modal.querySelector(".modal-discuss")?.addEventListener("click", closeModal);
+}
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && modal && !modal.hidden) closeModal();
+});
+
+// Copy email helper
+const formFeedback = document.getElementById("form-feedback");
+const copyEmailBtn = document.getElementById("copy-email-btn");
+
+if (copyEmailBtn) {
+  copyEmailBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("nasrullahtamim@gmail.com");
+      formFeedback.textContent = "Copied nasrullahtamim@gmail.com to clipboard!";
+    } catch {
+      formFeedback.textContent = "Email: nasrullahtamim@gmail.com";
+    }
+  });
 }
