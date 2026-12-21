@@ -1362,3 +1362,48 @@ h1, h2, h3, h4, .logo, .serif {
     transform: none !important;
   }
 }
+
+/* Intro poster */
+.poster { background:#0a0a0a; color:#f2eae4; overflow:hidden; padding:clamp(24px,3vw,56px) 0 52px }
+.poster h1 { margin:0; font:180px Anton,Impact,sans-serif; letter-spacing:-4px; color:inherit }
+.poster h1 svg { display:block; width:100%; fill:currentColor; overflow:visible }
+.intro-copy { display:grid; grid-template-columns:1fr 1fr auto; gap:6%; align-items:start; margin:2% 0 6%; font:500 clamp(13px,1.05vw,16px)/1.45 Inter,sans-serif }
+.intro-copy a { color:inherit; text-decoration:underline; text-underline-offset:4px }
+.intro-copy>a { align-self:end; text-transform:uppercase; font-weight:700 }
+.intro-copy a:hover { color:#76d9ce }
+.board { position:relative; isolation:isolate; aspect-ratio:2.24; font-size:min(1.75vw,23px) }
+.board::before { content:""; position:absolute; inset:0 0 0 -50vw; border-radius:0 50vh 50vh 0; background-color:#f1e8e2; background-image:linear-gradient(#35272035 1px,transparent 1px),linear-gradient(90deg,#35272035 1px,transparent 1px); background-size:3.35em 3.35em; background-position:center }
+.board img { position:absolute; bottom:0; left:50%; transform:translateX(-50%); height:99%; width:auto; filter:grayscale(1) contrast(1.19); mix-blend-mode:multiply }
+.decal { position:absolute; display:grid; place-items:center; text-align:center; color:#101010; font:800 1em/.97 Poppins,Arial,sans-serif; text-transform:uppercase; letter-spacing:-.045em; padding:.5em .65em; border-radius:.22em; rotate:var(--tilt); box-shadow:0 3px 4px #28180919; transition:scale .2s,rotate .2s }
+.decal:is(:hover,:focus-visible) { scale:1.09; rotate:0deg; z-index:2 }
+.round,.globe { width:15%; aspect-ratio:1; border-radius:50% }
+.round { left:6%; top:-5%; background:#72d4c9; --tilt:-12deg }
+.support { left:-2%; top:38%; background:#ffda37; --tilt:-7deg }
+.apps { left:8%; bottom:10%; color:white; background:#ed800b; --tilt:11deg }
+.web { right:17%; top:19%; color:white; background:#d54969; --tilt:9deg }
+.degree { right:-2%; top:39%; background:#74d6ce; --tilt:-18deg }
+.globe { right:14%; bottom:-4%; padding:0; background:#b4ed79; --tilt:22deg }
+.globe svg { width:100%; fill:currentColor; font:800 11px Arial,sans-serif; letter-spacing:0 }
+.globe span { position:absolute; clip-path:inset(50%) }
+@media(max-width:700px){
+  .intro-copy { grid-template-columns:1fr; gap:10px; margin:18px 0 36px }
+  .intro-copy>a { justify-self:start; margin-top:4px }
+  .board { aspect-ratio:1.38; font-size:2.65vw }
+  .board img { height:88% }
+  .round,.globe { width:21% }
+  .round { left:2% }
+  .support { left:-4% }
+  .apps { left:0 }
+  .web { right:6%; top:9% }
+  .degree { right:-4%; top:43% }
+  .globe { right:5% }
+}
+/* Keep grid lines behind the portrait. */
+.board::after {
+  content:""; position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+  height:99%; aspect-ratio:1166/1349; background:#f1e8e2; z-index:0;
+  clip-path:polygon(25% 27%,32% 10%,50% 4%,68% 10%,77% 27%,72% 36%,75% 38%,71% 48%,68% 49%,66% 60%,75% 68%,99% 76%,99% 100%,1% 100%,1% 77%,29% 67%,34% 60%,31% 49%,28% 48%,26% 38%,29% 36%);
+}
+.board img { z-index:1 }
+.board .decal { z-index:2 }
+@media(max-width:700px){ .board::after { height:88% } }

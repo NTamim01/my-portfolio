@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -61,68 +61,39 @@
   </header>
 
   <main id="top">
-    <!-- HERO SECTION (#FFFFFF) -->
-    <section class="hero-section">
+    <section class="poster" aria-labelledby="hero-title">
       <div class="container">
-        <div class="hero" aria-labelledby="hero-title">
-          <div class="hero-text">
-            <span class="badge hero-stagger" style="--d:0">
-              <i aria-hidden="true"></i>
-              <span>WEB DEVELOPER | IT SUPPORT</span>
-            </span>
-
-            <h1 id="hero-title" class="hero-stagger" style="--d:1">
-              <span class="line-mask"><span>Nasrullah Tamim.</span></span>
-              <span class="line-mask"><span><em>Web Developer.</em></span></span>
-            </h1>
-
-            <p class="lead hero-stagger" style="--d:2">
-              IT Support Engineer at <a href="https://ashdevs.com" target="_blank" rel="noopener" class="inline-link">ASH DEVS</a> and Computer Science &amp; Engineering graduate—delivering dependable IT operations, technical troubleshooting, and modern web &amp; Flutter applications from Chattogram, Bangladesh.
-            </p>
-
-            <div class="hero-cta-row hero-stagger" style="--d:3">
-              <a href="#contact" class="btn">
-                <span>Let’s talk</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a href="#projects" class="btn-secondary">
-                <span>See selected work</span>
-                <span aria-hidden="true">↓</span>
-              </a>
-            </div>
-
-            <div class="hero-metrics hero-stagger" style="--d:4">
-              <div class="metric">
-                <span class="metric-val">ASH DEVS</span>
-                <span class="metric-lbl">IT Support Engineer · Present</span>
-              </div>
-              <div class="metric">
-                <span class="metric-val">B.Sc. CSE</span>
-                <span class="metric-lbl">IIUC Graduate ’26</span>
-              </div>
-              <div class="metric">
-                <span class="metric-val">Web &amp; App</span>
-                <span class="metric-lbl">React · Next · Flutter</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="hero-photo hero-stagger" style="--d:2">
-            <div class="arch-frame">
-              <div class="arch">
-                <img src="PP.png" alt="Nasrullah Tamim" onerror="this.remove()" />
-              </div>
-              <div class="photo-chip">
-                <span class="chip-dot" aria-hidden="true"></span>
-                <span>IT Support Engineer · ASH DEVS</span>
-              </div>
-            </div>
-            <a href="#projects" class="explore">Explore my projects <span aria-hidden="true">↓</span></a>
-          </div>
+        <h1 id="hero-title" aria-label="Web Developer">
+          <svg viewBox="0 0 1000 152" aria-hidden="true">
+            <text x="0" y="141" textLength="995" lengthAdjust="spacingAndGlyphs">WEB DEVELOPER</text>
+          </svg>
+        </h1>
+        <div class="intro-copy">
+          <p>I’m Nasrullah Tamim, a web developer and IT Support Engineer at <a href="https://ashdevs.com">ASH DEVS</a> in Chattogram, Bangladesh.</p>
+          <p>I build responsive websites with React and Next.js, develop Flutter apps, and help teams solve everyday IT problems.</p>
+          <a href="#contact">Get in touch ↗</a>
+        </div>
+        <div class="board">
+          <img src="PP.png" alt="Nasrullah Tamim" fetchpriority="high">
+          <a href="#toolkit" class="decal round">✱<br>React &amp;<br>Next.js</a>
+          <a href="#services" class="decal support">✆ &nbsp; IT Support</a>
+          <a href="#projects" class="decal apps">Flutter ↗<br>Mobile apps</a>
+          <a href="#projects" class="decal web">Responsive<br>web design</a>
+          <a href="#education" class="decal degree">B.Sc. CSE<br>IIUC ’26</a>
+          <a href="#projects" class="decal globe">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <defs><path id="ring" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1 -72 0"/></defs>
+              <text><textPath href="#ring" textLength="224">VIEW PROJECTS • VIEW PROJECTS • </textPath></text>
+              <g fill="none" stroke="currentColor" stroke-width="3">
+                <circle cx="50" cy="50" r="21"/><ellipse cx="50" cy="50" rx="10" ry="21"/>
+                <path d="M30 43h40M30 57h40"/>
+              </g>
+            </svg>
+            <span>View projects</span>
+          </a>
         </div>
       </div>
     </section>
-
     <!-- CORE CAPABILITIES ACCORDION (#FFFFFF) -->
     <section id="services" class="section hww" aria-labelledby="services-heading">
       <div class="container">
