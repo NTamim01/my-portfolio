@@ -244,9 +244,9 @@ if (copyEmailBtn) {
   });
 }
 
-// A short, tapered stroke follows the mouse and settles at rest.
+// A short, tapered stroke follows one pointer and settles at rest.
 (() => {
-  const enabled = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const enabled = matchMedia('(prefers-reduced-motion: no-preference)');
   const ns = 'http://www.w3.org/2000/svg';
   const trail = document.createElementNS(ns, 'svg');
   trail.setAttribute('aria-hidden', 'true');
@@ -283,7 +283,7 @@ if (copyEmailBtn) {
     frame = requestAnimationFrame(draw);
   }
   function move(event) {
-    if (event.pointerType !== 'mouse' || !enabled.matches) return;
+    if (!enabled.matches) return;
     const nextX = event.clientX, nextY = event.clientY;
     if (x == null || Math.hypot(nextX - x, nextY - y) > 220) {
       clear();
@@ -308,9 +308,43 @@ if (copyEmailBtn) {
     clear();
     x = y = undefined;
   }
-  window.addEventListener('pointermove', move, {passive:true});
-  document.documentElement.addEventListener('pointerleave', reset);
-  window.addEventListener('blur', reset);
+  let touching = false;
+  function pointerMove(event) {
+    if (touching || (event.pointerType === 'touch' && 'TouchEvent' in window)) return;
+    move(event);
+  }
+  // Passive touch events continue after native scrolling cancels pointer events.
+  function touchStart(event) {
+    reset();
+    touching = true;
+    if (!enabled.matches || event.touches.length !== 1) return;
+    move(event.touches[0]);
+    const ring = document.createElement('span');
+    if (!ring.animate) return;
+    ring.setAttribute('aria-hidden', 'true');
+    ring.style.cssText = 'position:fixed;pointer-events:none;z-index:1300;width:32px;height:32px;border:2px solid;border-radius:50%;';
+    ring.style.left = (x - 16) + 'px';
+    ring.style.top = (y - 16) + 'px';
+    ring.style.color = document.documentElement.dataset.theme === 'light' ? '#007d71' : '#58dbc1';
+    document.body.append(ring);
+    const pulse = ring.animate([{transform:'scale(.55)',opacity:.9},{transform:'scale(1.65)',opacity:0}], {duration:350,easing:'ease-out'});
+    pulse.onfinish = pulse.oncancel = () => ring.remove();
+  }
+  function touchEnd(event) {
+    touching = event.touches.length > 0;
+    if (touching || event.type === 'touchcancel') reset();
+  }
+  window.addEventListener('touchstart', touchStart, {passive:true});
+  window.addEventListener('touchmove', event => {
+    if (event.touches.length === 1) move(event.touches[0]);
+  }, {passive:true});
+  window.addEventListener('touchend', touchEnd, {passive:true});
+  window.addEventListener('touchcancel', touchEnd, {passive:true});
+  window.addEventListener('pointermove', pointerMove, {passive:true});
+  document.documentElement.addEventListener('pointerleave', event => {
+    if (!touching && event.pointerType !== 'touch') reset();
+  });
+  window.addEventListener('blur', () => { touching = false; reset(); });
   document.addEventListener('visibilitychange', reset);
   enabled.addEventListener('change', reset);
 })();
