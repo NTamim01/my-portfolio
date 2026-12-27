@@ -1451,3 +1451,43 @@ section[id] {scroll-margin-top:76px}
   .edu-item { grid-template-columns: 42px 1fr; gap: 10px; }
   .training h3 { font-size: 23px; }
 }
+/* Teal palette from Featured Projects through the footer */
+:where(#projects, #projects ~ section, .footer, .modal-backdrop) {
+  --bg: #0a1417;
+  --bg-secondary: #0a1417;
+  --surface: #102125;
+  --surface-elevated: #173035;
+  --accent: #58dbc1;
+  --accent-hover: #87edd5;
+  --heading: #d0e8e6;
+  --text: #a4bdbc;
+  --text-soft: #bfd8d6;
+  --btn-bg: var(--accent);
+  --btn-text: #06211d;
+  --border: #234044;
+  --border-strong: #458982;
+  --highlight-bg: #163c39;
+  --footer-bg: #071113;
+  --footer-text: #bdd6d4;
+  --footer-link: var(--accent);
+  color: var(--text);
+}
+main #projects, #projects ~ section {background:var(--bg)}
+#projects-heading, #projects ~ section h2, .training .eyebrow,
+.training-badge, .tool-icon, .mock-pill, .footer .ft-logo {color:var(--accent)}
+.projects-head:before {background:var(--border-strong)}
+.fzt-grid .fzt-tile {border-color:var(--border)}
+#projects .fzt-frame {
+  background:linear-gradient(135deg,#1b4144,#102125 75%);
+  border-color:var(--border);
+}
+#projects :is(.mock-bar,.mock-row,.mock-stat,.mock-chart,.mock-hero-box),
+.tool-icon, .training-badge {background:var(--surface-elevated)}
+.training h3,.training .org {color:var(--heading)}
+.training p {color:var(--text-soft)}
+#projects .filter-pill.is-active {background:var(--highlight-bg);color:var(--accent);border-color:var(--accent)}
+#projects .tile-action, #contact .btn, .modal-box .btn {color:var(--btn-text);box-shadow:none}
+#projects .tile-action:hover, #contact .btn:hover, .modal-box .btn:hover {box-shadow:0 6px 20px #58dbc11a}
+#projects ~ section .btn-secondary {color:var(--accent);border-color:var(--border-strong)}
+:where(#projects, #projects ~ section, .footer, .modal-backdrop) :focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+.nav-link.is-active:not([href="#about"]) {background:#163c39;color:#58dbc1}
