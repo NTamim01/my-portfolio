@@ -243,3 +243,74 @@ if (copyEmailBtn) {
     }
   });
 }
+
+// A short, tapered stroke follows the mouse and settles at rest.
+(() => {
+  const enabled = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const ns = 'http://www.w3.org/2000/svg';
+  const trail = document.createElementNS(ns, 'svg');
+  trail.setAttribute('aria-hidden', 'true');
+  trail.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1300;fill:none;stroke-linecap:round;opacity:.85';
+  const points = Array.from({length: 16}, (_, i) => {
+    const line = document.createElementNS(ns, 'path');
+    const strength = 1 - i / 16;
+    line.setAttribute('stroke-width', 0.4 + 2.3 * strength);
+    line.setAttribute('stroke-opacity', strength);
+    trail.append(line);
+    return {x:0, y:0, line};
+  });
+  let x, y, frame = 0, lastTime = 0;
+  function clear() {
+    cancelAnimationFrame(frame);
+    frame = lastTime = 0;
+    trail.remove();
+  }
+  function draw(time) {
+    const dt = lastTime ? time - lastTime : 16;
+    lastTime = time;
+    const follow = 1 - Math.exp(-Math.min(40, dt) / 17);
+    let px = x, py = y, length = 0;
+    for (const point of points) {
+      point.x += (px - point.x) * follow;
+      point.y += (py - point.y) * follow;
+      length += Math.hypot(px - point.x, py - point.y);
+      point.line.setAttribute('d', 'M' + px + ' ' + py + 'L' + point.x + ' ' + point.y);
+      px = point.x;
+      py = point.y;
+    }
+    if (length < 0.8) return clear();
+    trail.style.opacity = Math.min(.85, length / 28);
+    frame = requestAnimationFrame(draw);
+  }
+  function move(event) {
+    if (event.pointerType !== 'mouse' || !enabled.matches) return;
+    const nextX = event.clientX, nextY = event.clientY;
+    if (x == null || Math.hypot(nextX - x, nextY - y) > 220) {
+      clear();
+      x = nextX;
+      y = nextY;
+      return;
+    }
+    if (!frame) {
+      for (const point of points) {
+        point.x = x;
+        point.y = y;
+        point.line.removeAttribute('d');
+      }
+      document.body.append(trail);
+      frame = requestAnimationFrame(draw);
+    }
+    trail.setAttribute('stroke', document.documentElement.dataset.theme === 'light' ? '#007d71' : '#58dbc1');
+    x = nextX;
+    y = nextY;
+  }
+  function reset() {
+    clear();
+    x = y = undefined;
+  }
+  window.addEventListener('pointermove', move, {passive:true});
+  document.documentElement.addEventListener('pointerleave', reset);
+  window.addEventListener('blur', reset);
+  document.addEventListener('visibilitychange', reset);
+  enabled.addEventListener('change', reset);
+})();
