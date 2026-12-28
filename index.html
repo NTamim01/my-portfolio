@@ -37,9 +37,51 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@32,500&amp;family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=themes-1" />
+  <link rel="stylesheet" href="style.css?v=opening-1" />
 </head>
 <body>
+  <div class="intro-screen" hidden aria-hidden="true">
+    <div class="intro-panel">
+      <div class="intro-meta"><span>NT / Portfolio</span><span>● System online</span></div>
+      <div class="intro-center">
+        <div class="intro-brand">NT<span>.</span></div>
+        <div class="intro-name">Nasrullah Tamim</div>
+        <div class="intro-words">Develop · Connect · Support</div>
+        <div class="intro-track"><div></div></div>
+        <div class="intro-caption"><span>Welcome to my portfolio</span><span>0%</span></div>
+      </div>
+      <div class="intro-foot">Building solutions. Empowering technology.</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const screen = document.querySelector('.intro-screen');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return screen.remove();
+      const bar = screen.querySelector('.intro-track div');
+      const counter = screen.querySelector('.intro-caption span:last-child');
+      let start, frame;
+      function finish() {
+        cancelAnimationFrame(frame);
+        screen.remove();
+        window.removeEventListener('keydown', finish);
+      }
+      function tick(now) {
+        start ??= now;
+        const t = Math.min(1, (now - start) / 1450);
+        const progress = 1 - (1 - t) ** 1.6;
+        bar.style.transform = 'scaleX(' + progress + ')';
+        counter.textContent = Math.floor(progress * 100) + '%';
+        if (t < 1) frame = requestAnimationFrame(tick);
+        else setTimeout(() => screen.classList.add('leaving'), 180);
+      }
+      screen.addEventListener('transitionend', e => { if (e.target === screen) finish(); });
+      screen.addEventListener('click', finish);
+      window.addEventListener('keydown', finish);
+      setTimeout(finish, 2500);
+      screen.hidden = false;
+      frame = requestAnimationFrame(tick);
+    })();
+  </script>
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-bar"></span></div>
 
   <!-- NAVIGATION BAR -->
