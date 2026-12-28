@@ -67,7 +67,7 @@
       }
       function tick(now) {
         start ??= now;
-        const t = Math.min(1, (now - start) / 1450);
+        const t = Math.min(1, (now - start) / 3500);
         const progress = 1 - (1 - t) ** 1.6;
         bar.style.transform = 'scaleX(' + progress + ')';
         counter.textContent = Math.floor(progress * 100) + '%';
@@ -77,7 +77,7 @@
       screen.addEventListener('transitionend', e => { if (e.target === screen) finish(); });
       screen.addEventListener('click', finish);
       window.addEventListener('keydown', finish);
-      setTimeout(finish, 2500);
+      setTimeout(finish, 4500);
       screen.hidden = false;
       frame = requestAnimationFrame(tick);
     })();
