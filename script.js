@@ -369,3 +369,18 @@ if (contactForm) {
     window.location.href = draft;
   });
 }
+
+// Let tall cards scroll fully into view before pinning them.
+if (fztGrid && 'ResizeObserver' in window) {
+  const projectSizes = new ResizeObserver(entries => {
+    for (const {target} of entries) {
+      if (target.offsetHeight) target.style.setProperty('--card-height', target.offsetHeight + 'px');
+    }
+  });
+  projectTiles.forEach(tile => projectSizes.observe(tile));
+  fztGrid.addEventListener('focusin', event => {
+    if (!event.target.matches(':focus-visible')) return;
+    const tile = event.target.closest('.fzt-tile');
+    if (tile) tile.scrollIntoView({block:'start', behavior:'instant'});
+  });
+}
