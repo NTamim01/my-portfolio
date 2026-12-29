@@ -372,12 +372,12 @@ if (contactForm) {
 
 // Let tall cards scroll fully into view before pinning them.
 if (fztGrid && 'ResizeObserver' in window) {
-  const projectSizes = new ResizeObserver(entries => {
+  const cardSizes = new ResizeObserver(entries => {
     for (const {target} of entries) {
       if (target.offsetHeight) target.style.setProperty('--card-height', target.offsetHeight + 'px');
     }
   });
-  projectTiles.forEach(tile => projectSizes.observe(tile));
+  document.querySelectorAll('.fzt-tile, .education-stack > *').forEach(tile => cardSizes.observe(tile));
   fztGrid.addEventListener('focusin', event => {
     if (!event.target.matches(':focus-visible')) return;
     const tile = event.target.closest('.fzt-tile');

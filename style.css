@@ -1594,11 +1594,11 @@ main #projects, #projects ~ section {background:var(--bg)}
 @media(min-width:961px) and (max-width:1080px){.nav-link{padding-inline:9px}}
 
 /* Scroll the next project over the previous one without capturing gestures. */
-#projects .fzt-grid {
+#projects .fzt-grid, #education .education-stack {
   isolation: isolate;
   gap: clamp(20px, 5vh, 60px);
 }
-#projects .fzt-grid .fzt-tile {
+#projects .fzt-grid .fzt-tile, #education .education-stack > * {
   flex: none;
   padding: clamp(22px, 3vw, 40px);
   background: var(--surface);
@@ -1608,8 +1608,8 @@ main #projects, #projects ~ section {background:var(--bg)}
   transform: none;
   scroll-margin-top: 100px;
 }
-#projects .fzt-tile:nth-child(2) {background: var(--surface-elevated)}
-#projects .fzt-tile::before {
+#projects .fzt-tile:nth-child(2), #education .training {background: var(--surface-elevated)}
+#projects .fzt-tile::before, #education .education-stack > *::before {
   content: "";
   position: absolute;
   inset: 10px auto auto 50%;
@@ -1620,7 +1620,7 @@ main #projects, #projects ~ section {background:var(--bg)}
   background: var(--border-strong);
 }
 @media (prefers-reduced-motion: no-preference) {
-  #projects .fzt-grid:not(.is-filtered) .fzt-tile {
+  #projects .fzt-grid:not(.is-filtered) .fzt-tile, #education .education-stack > * {
     position: sticky;
     top: min(88px, calc(100svh - var(--card-height, 0px) - 10px));
     min-height: clamp(430px, 62svh, 680px);
@@ -1628,13 +1628,24 @@ main #projects, #projects ~ section {background:var(--bg)}
   }
 }
 @media (max-width:960px) {
-  #projects .fzt-grid .fzt-tile {justify-content:center; padding:26px 18px 18px}
+  #projects .fzt-grid .fzt-tile, #education .education-stack > * {justify-content:center; padding:26px 18px 18px}
   #projects .fzt-grid .fzt-content {height:auto;gap:12px}
   #projects .fzt-grid .fzt-frame {max-height:240px; margin-top:20px}
   #projects .fzt-top {gap:6px}
   #projects .fzt-bottom h3 {font-size:23px}
 }
 @media (max-width:560px) {
-  #projects .fzt-grid {margin-inline:-10px}
+  #projects .fzt-grid, #education .education-stack {margin-inline:-10px}
   #projects .fzt-grid .fzt-frame {max-height:clamp(140px,24svh,210px)}
+}
+.education-stack {display:flex;flex-direction:column}
+.education-stack > * {position:relative;margin:0;justify-content:center}
+.education-stack .edu-list {display:flex;flex-direction:column}
+.education-stack .edu-list h3 {font-size:26px;color:var(--heading)}
+.education-stack .training p {max-width:76ch}
+.education-stack .year {font-size:15px}
+.hww-row:not(.is-open) .hww-drawer {visibility:hidden}
+@media(max-width:560px){
+  .education-stack .exp-card {gap:16px}
+  .education-stack .edu-item h4 {font-size:16px}
 }
