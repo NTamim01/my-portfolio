@@ -1649,3 +1649,39 @@ main #projects, #projects ~ section {background:var(--bg)}
   .education-stack .exp-card {gap:16px}
   .education-stack .edu-item h4 {font-size:16px}
 }
+
+/* Toolkit cards unfold from a shared origin into their natural grid. */
+#toolkit {overflow:clip}
+.toolkit {position:relative;isolation:isolate;grid-template-columns:repeat(2,minmax(0,1fr))}
+.toolkit .tool {
+  position:relative;
+  border-radius:22px;
+  padding:clamp(20px,2.5vw,34px);
+  transition:border-color .2s ease,box-shadow .2s ease;
+  box-shadow:0 8px 24px #00000012;
+}
+.toolkit .tool:hover {transform:none}
+.toolkit .tool-icon {border-radius:10px;font-size:19px}
+.toolkit .tool-head {padding-right:38px}
+.toolkit .tool::after {
+  position:absolute;right:22px;top:24px;
+  font:14px Consolas,monospace;color:var(--accent);
+}
+.toolkit {counter-reset:skill}
+.toolkit .tool {counter-increment:skill}
+.toolkit .tool::after {content:counter(skill,decimal-leading-zero)}
+.toolkit .tool-wide {grid-column:1/-1}
+@media(max-width:720px){
+  .toolkit {grid-template-columns:minmax(0,1fr);gap:14px}
+  .toolkit .tool h4 {font-size:18px;line-height:1.25}
+  .toolkit .tool-icon {flex:none}
+  .toolkit .pill-group span {padding:5px 10px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .toolkit.is-spreading .tool {will-change:transform;box-shadow:0 12px 32px #0003}
+}
+.toolkit .tool:first-child {z-index:1}
+@media(max-width:720px){
+  #toolkit .section-head {flex-direction:column;align-items:flex-start;gap:10px}
+  #toolkit-heading {text-wrap:balance;line-height:1.15}
+}

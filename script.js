@@ -384,3 +384,60 @@ if (fztGrid && 'ResizeObserver' in window) {
     if (tile) tile.scrollIntoView({block:'start', behavior:'instant'});
   });
 }
+
+// Measure the untransformed grid so swiping back reverses the same paths.
+(() => {
+  const grid = document.querySelector('.toolkit');
+  if (!grid) return;
+  const cards = Array.from(grid.children);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const angles = [-9, 7, -5, 10, -2];
+  let paths = [], pending = false, previous = -1;
+
+  function measure() {
+    previous = -1;
+    const centerX = grid.clientWidth / 2;
+    const centerY = cards[0].offsetHeight / 2 + 24;
+    paths = cards.map((card, i) => ({
+      x: centerX - card.offsetLeft - card.offsetWidth / 2,
+      y: centerY - card.offsetTop - card.offsetHeight / 2,
+      scale: Math.min(0.94, (grid.clientWidth > 720 ? 510 : grid.clientWidth * 0.88) / card.offsetWidth),
+      angle: angles[i] || 0
+    }));
+    schedule();
+  }
+
+  function draw() {
+    pending = false;
+    const top = grid.getBoundingClientRect().top;
+    const progress = reduced.matches ? 1 : Math.max(0, Math.min(1, (0.78 - top / innerHeight) / 0.55));
+    if (progress === previous) return;
+    previous = progress;
+    grid.classList.toggle('is-spreading', progress > 0 && progress < 1);
+    cards.forEach((card, i) => {
+      if (progress === 1) {
+        card.style.removeProperty('transform');
+        return;
+      }
+      const {x,y,scale,angle} = paths[i];
+      const step = Math.max(0, Math.min(1, (progress - i * 0.035) / 0.86));
+      const remaining = 1 - step * step * (3 - 2 * step);
+      card.style.transform = 'translate(' + x * remaining + 'px,' + y * remaining + 'px) rotate(' +
+        angle * remaining + 'deg) scale(' + (1 - (1 - scale) * remaining) + ')';
+    });
+  }
+
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(draw);
+  }
+  measure();
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', measure);
+  reduced.addEventListener('change', schedule);
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(measure);
+    [grid, ...cards, document.body].forEach(element => observer.observe(element));
+  }
+})();
