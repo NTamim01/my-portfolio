@@ -348,3 +348,24 @@ if (copyEmailBtn) {
   document.addEventListener('visibilitychange', reset);
   enabled.addEventListener('change', reset);
 })();
+
+// Let visitors review and send in their own email app.
+const contactForm = document.getElementById('contact-form');
+if (contactForm) {
+  const message = contactForm.elements.namedItem('message');
+  message.addEventListener('input', () => message.setCustomValidity(''));
+  contactForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(contactForm);
+    const field = key => data.get(key).trim();
+    if (!field('message')) {
+      message.setCustomValidity('Please enter a message.');
+      message.reportValidity();
+      return;
+    }
+    const body = [field('message'), '', 'Name: ' + field('name'), 'Email: ' + field('email')].join('\r\n');
+    const draft = contactForm.action + '?subject=' + encodeURIComponent(field('subject')) + '&body=' + encodeURIComponent(body);
+    document.getElementById('draft-status').textContent = 'If no draft opens, email nasrullahtamim@gmail.com directly. Your message is still here.';
+    window.location.href = draft;
+  });
+}

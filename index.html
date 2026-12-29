@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@32,500&amp;family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=opening-1" />
+  <link rel="stylesheet" href="style.css?v=contact-1" />
 </head>
 <body>
   <div class="intro-screen" hidden aria-hidden="true">
@@ -99,6 +99,7 @@
           <li><a href="#about" class="nav-link">About</a></li>
 
 
+          <li><a href="resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF, opens in a new tab)" class="nav-link">Resume ↗</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
 
@@ -123,6 +124,7 @@
         <a href="#about" class="mobile-link">About</a>
         <a href="#toolkit" class="mobile-link">Skills</a>
         <a href="#education" class="mobile-link">Experience &amp; Education</a>
+        <a href="resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF, opens in a new tab)" class="mobile-link">Resume ↗</a>
         <a href="#contact" class="btn mobile-cta">Let’s talk <span aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -584,7 +586,7 @@
             <p class="sp-sub">Available for web development projects, IT support collaboration, and technical consulting.</p>
             <div class="sp-cta-row">
               <a href="mailto:nasrullahtamim@gmail.com" class="btn">
-                <span>Email me</span>
+                <span>nasrullahtamim@gmail.com</span>
                 <span aria-hidden="true">↗</span>
               </a>
               <button type="button" id="copy-email-btn" class="btn-secondary">Copy email</button>
@@ -592,24 +594,15 @@
             <p id="form-feedback" class="sp-feedback" role="status" aria-live="polite"></p>
           </div>
 
-          <div class="sp-direct-card reveal">
-            <a href="mailto:nasrullahtamim@gmail.com" class="sp-contact-link">
-              <span class="eyebrow">EMAIL</span>
-              <span class="serif">nasrullahtamim@gmail.com</span>
-            </a>
-            <a href="tel:+8801916072059" class="sp-contact-link">
-              <span class="eyebrow">PHONE</span>
-              <span>+88 01916072059</span>
-            </a>
-            <a href="https://github.com/NTamim01" target="_blank" rel="noopener" class="sp-contact-link">
-              <span class="eyebrow">GITHUB</span>
-              <span>github.com/NTamim01 ↗</span>
-            </a>
-            <div class="sp-contact-meta">
-              <span class="eyebrow">LOCATION</span>
-              <span>Chattogram, Bangladesh</span>
-            </div>
-          </div>
+          <form id="contact-form" class="contact-form" action="mailto:nasrullahtamim@gmail.com" method="post" enctype="text/plain">
+            <label>Name<input name="name" autocomplete="name" maxlength="80" required pattern=".*\S.*"></label>
+            <label>Email<input type="email" name="email" autocomplete="email" maxlength="150" required></label>
+            <label>Subject<input name="subject" maxlength="140" required pattern=".*\S.*"></label>
+            <label>Message<textarea name="message" rows="5" maxlength="1500" required></textarea></label>
+            <button class="btn" type="submit" aria-describedby="draft-note">Open email draft ↗</button>
+            <p id="draft-note">Review the draft in your email app, then press Send.</p>
+            <p id="draft-status" role="status"></p>
+          </form>
         </div>
       </div>
     </section>
@@ -653,7 +646,7 @@
           <span class="ft-heading">Contact</span>
           <ul class="ft-links">
             <li>Chattogram, Bangladesh</li>
-            <li><a href="tel:+8801916072059">+88 01916072059</a></li>
+            <li><a href="resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF, opens in a new tab)">Resume ↗</a></li>
             <li><a href="mailto:nasrullahtamim@gmail.com">nasrullahtamim@gmail.com</a></li>
           </ul>
           <div class="ft-socials">
@@ -700,6 +693,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=trail-touch-2"></script>
+  <script src="script.js?v=contact-1"></script>
 </body>
 </html>

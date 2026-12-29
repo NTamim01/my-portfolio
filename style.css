@@ -1579,3 +1579,16 @@ main #projects, #projects ~ section {background:var(--bg)}
 @media(max-height:320px){.intro-foot{display:none}.intro-panel{grid-template-rows:auto 1fr;align-items:center}.intro-brand{font-size:42px}}
 @media(prefers-reduced-motion:reduce){.intro-screen:not([hidden]){display:none}}
 .intro-brand span {display:inline-block;width:.19em;height:.19em;margin-left:.07em;border-radius:50%;background:currentColor;overflow:hidden;vertical-align:baseline;text-indent:1em}
+
+/* Contact draft */
+.start-project > * {min-width:0}
+.contact-form {display:grid;gap:16px;padding:clamp(18px,3vw,36px);border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.contact-form label {display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--heading)}
+.contact-form :is(input,textarea) {width:100%;min-width:0;padding:12px 14px;border-radius:6px;border:1px solid var(--border-strong);background:var(--bg);color:var(--heading);font:400 16px/1.5 var(--body-font)}
+.contact-form textarea {resize:vertical;min-height:110px}
+.contact-form .btn {justify-content:center}
+.contact-form p {font-size:14px;line-height:1.5}
+#draft-status:empty {display:none}
+#draft-status {color:var(--accent);overflow-wrap:anywhere}
+.sp-cta-row a.btn {padding:12px;font-size:clamp(12px,3.6vw,15px);overflow-wrap:anywhere;max-width:100%}
+@media(min-width:961px) and (max-width:1080px){.nav-link{padding-inline:9px}}
