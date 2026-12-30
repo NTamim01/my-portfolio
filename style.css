@@ -1770,3 +1770,9 @@ main #projects, #projects ~ section {background:var(--bg)}
   #toolkit .section-head {flex-direction:column;align-items:flex-start;gap:10px}
   #toolkit-heading {text-wrap:balance;line-height:1.15}
 }
+.eyes-open,.eyes-closed {
+  transform-origin:20px 30px;
+  transition:transform .2s ease .15s, opacity .16s ease .15s;
+}
+[data-theme="dark"] .eyes-open,
+[data-theme="light"] .eyes-closed {opacity:0; transform:scaleY(0)}
