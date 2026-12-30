@@ -120,36 +120,6 @@ hwwRows.forEach((row) => {
   });
 });
 
-// Project category filtering
-const filterPills = document.querySelectorAll(".filter-pill");
-const fztGrid = document.querySelector(".fzt-grid");
-const projectTiles = document.querySelectorAll(".fzt-tile");
-const projectCounter = document.getElementById("project-counter");
-
-filterPills.forEach((pill) => {
-  pill.addEventListener("click", () => {
-    const filter = pill.getAttribute("data-filter");
-    filterPills.forEach((p) => {
-      const active = p === pill;
-      p.classList.toggle("is-active", active);
-      p.setAttribute("aria-selected", String(active));
-    });
-
-    if (fztGrid) fztGrid.classList.toggle("is-filtered", filter !== "all");
-
-    let visibleCount = 0;
-    projectTiles.forEach((tile) => {
-      const match = filter === "all" || tile.getAttribute("data-category") === filter;
-      tile.classList.toggle("is-hidden", !match);
-      if (match) visibleCount++;
-    });
-
-    if (projectCounter) {
-      projectCounter.textContent = `Showing ${visibleCount} of ${projectTiles.length} projects`;
-    }
-  });
-});
-
 // Project Architecture Modal
 const PROJECT_DATA = {
   flutter: {
@@ -371,6 +341,7 @@ if (contactForm) {
 }
 
 // Let tall cards scroll fully into view before pinning them.
+const fztGrid = document.querySelector('.fzt-grid');
 if (fztGrid && 'ResizeObserver' in window) {
   const cardSizes = new ResizeObserver(entries => {
     for (const {target} of entries) {
