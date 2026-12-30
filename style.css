@@ -1396,12 +1396,10 @@ h1, h2, h3, h4, .logo, .serif {
 }
 @media(max-width:650px){
  .logo {font-size:18px}
- .cover figure {width:72%;margin-left:auto;padding-top:12cqw}
- .cover h1 {left:5%;top:-6cqw;font-size:11cqw;text-shadow:0 2px 8px #1115}
- .cover h1 span+span {margin-left:5cqw}
- .cover figcaption {font-size:7.8cqw}
- .down {font-size:11px;bottom:18%}
- .bio {display:block;margin-top:70px}
+ .cover.container {padding-inline:4vw}
+ .down {font-size:clamp(10px,2.5vw,13px);gap:4px}
+ .down span {transform:scaleY(2)}
+ .bio {display:block;margin-top:12vw}
  .bio h2 {font-size:7.3cqw}
  .vertical {position:absolute;top:0;right:5%;font-size:8cqw}
  .bio svg {width:20%;margin:0 0 0 50%}
@@ -1410,7 +1408,7 @@ h1, h2, h3, h4, .logo, .serif {
  .stack b {font-size:10px}
  .stack i:first-of-type {font-size:26px}
 }
-@media(max-width:650px){ .cover {margin-top:54px} }
+
 .cover h1 {text-shadow:0 2px 10px #1114}
 section[id] {scroll-margin-top:76px}
 .modal-close:hover {color:#111}
