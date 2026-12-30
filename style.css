@@ -1519,10 +1519,49 @@ main #projects, #projects ~ section {background:var(--bg)}
 ::view-transition-new(cat-switch) {animation:none}
 @media(max-width:480px){#theme-toggle{width:86px;height:44px}}
 @media(prefers-reduced-motion:reduce){#theme-toggle svg *{transition:none;animation:none}}
-.switching::view-transition-old(root),.switching::view-transition-new(root) {animation:none;mix-blend-mode:normal}
-.switching::view-transition-old(root) {z-index:2;animation:close-theme .78s cubic-bezier(.65,0,.28,1) both}
-.switching::view-transition-new(root) {z-index:1}
-@keyframes close-theme {from{clip-path:circle(71% at center)}to{clip-path:circle(0% at center)}}
+/* Capture the crease highlights separately from the live page. */
+.paper-fold body::after {
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:3000;
+  view-transition-name:creases;
+  background:
+    conic-gradient(from 18deg at 44% 52%,#fff5,transparent 28deg,#0006 50deg,#fff4 51deg,transparent 85deg,#0007 119deg,#fff7 120deg,transparent 156deg,#0005 192deg,#fff4 193deg,transparent 220deg,#0007 265deg,#fff5 266deg,transparent 309deg,#0006),
+    repeating-linear-gradient(116deg,transparent 0%,#0002 9%,#fff4 9.2%,transparent 19%),
+    repeating-linear-gradient(37deg,#fff2 0%,transparent 6%,#0003 15%,#fff3 15.2%,transparent 26%);
+}
+.switching::view-transition-group(root) {z-index:1}
+.switching::view-transition-group(creases) {z-index:2;animation:none}
+.switching::view-transition-new(root) {z-index:1;animation:none;mix-blend-mode:normal}
+.switching::view-transition-old(root),.switching::view-transition-new(creases) {
+  z-index:2; mix-blend-mode:normal; transform-origin:50% 50%;
+  animation:paper-collapse 950ms cubic-bezier(.42,0,.3,1) both;
+}
+.switching::view-transition-new(creases) {
+  animation-name:paper-collapse,crease-depth;
+}
+@keyframes crease-depth {
+  0% {opacity:0}
+  32% {opacity:.78}
+  75% {opacity:1}
+  100% {opacity:0}
+}
+@keyframes paper-collapse {
+  0% {
+    transform:perspective(140vmax) rotateX(0deg) rotateY(0deg) rotate(0deg) scale(1);
+    clip-path:polygon(0 0,32% 0,66% 0,100% 0,100% 35%,100% 68%,100% 100%,65% 100%,34% 100%,0 100%,0 67%,0 33%);
+  }
+  38% {
+    transform:perspective(140vmax) rotateX(14deg) rotateY(-18deg) rotate(-6deg) scale(.84,.78);
+    clip-path:polygon(8% 6%,32% 1%,61% 9%,97% 3%,91% 37%,99% 64%,88% 94%,62% 89%,32% 99%,1% 85%,9% 61%,2% 32%);
+  }
+  72% {
+    transform:perspective(140vmax) rotateX(-24deg) rotateY(32deg) rotate(13deg) scale(.46,.38);
+    clip-path:polygon(16% 22%,36% 0,58% 15%,85% 8%,100% 40%,84% 60%,89% 84%,59% 100%,33% 86%,8% 92%,1% 51%,12% 38%);
+  }
+  100% {
+    transform:perspective(140vmax) rotateX(54deg) rotateY(59deg) rotate(42deg) scale(0);
+    clip-path:polygon(22% 27%,37% 9%,58% 20%,79% 14%,94% 45%,77% 62%,82% 79%,57% 89%,38% 76%,15% 82%,9% 53%,18% 40%);
+  }
+}
 @media(prefers-reduced-motion:reduce){.cat-tail{animation:none}#theme-toggle svg{transition:none}}
 @media(max-width:360px){.site-header .container{padding-inline:12px}.site-header .logo{font-size:14px}}
 #theme-toggle:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
