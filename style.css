@@ -1519,48 +1519,60 @@ main #projects, #projects ~ section {background:var(--bg)}
 ::view-transition-new(cat-switch) {animation:none}
 @media(max-width:480px){#theme-toggle{width:86px;height:44px}}
 @media(prefers-reduced-motion:reduce){#theme-toggle svg *{transition:none;animation:none}}
-/* Capture the crease highlights separately from the live page. */
-.paper-fold body::after {
-  content:""; position:fixed; inset:0; pointer-events:none; z-index:3000;
-  view-transition-name:creases;
-  background:
-    conic-gradient(from 18deg at 44% 52%,#fff5,transparent 28deg,#0006 50deg,#fff4 51deg,transparent 85deg,#0007 119deg,#fff7 120deg,transparent 156deg,#0005 192deg,#fff4 193deg,transparent 220deg,#0007 265deg,#fff5 266deg,transparent 309deg,#0006),
-    repeating-linear-gradient(116deg,transparent 0%,#0002 9%,#fff4 9.2%,transparent 19%),
-    repeating-linear-gradient(37deg,#fff2 0%,transparent 6%,#0003 15%,#fff3 15.2%,transparent 26%);
-}
+/* Fold the old sheet in thirds on each axis, then close the packet. */
+.switching {--fold-time:1350ms}
+.fold-sheet {position:fixed;inset:0;pointer-events:none;z-index:3000}
+.fold-sheet div {position:absolute;view-transition-class:flap;--paper:#193436;--edge:#0b1c20}
+[data-theme=dark] .fold-sheet div {--paper:#faf6e9;--edge:#c3bcaa}
+.fold-left,.fold-right {width:33.334%;height:100%;background:linear-gradient(90deg,var(--edge),var(--paper) 14%,var(--paper) 90%,var(--edge))}
+.fold-top,.fold-bottom {width:33.334%;left:33.333%;height:33.334%;background:linear-gradient(0deg,var(--edge),var(--paper) 15%,var(--paper) 96%,var(--edge))}
+.fold-left {left:0;view-transition-name:fold-left}
+.fold-right {right:0;view-transition-name:fold-right}
+.fold-top {top:0;view-transition-name:fold-top}
+.fold-bottom {bottom:0;view-transition-name:fold-bottom}
 .switching::view-transition-group(root) {z-index:1}
-.switching::view-transition-group(creases) {z-index:2;animation:none}
 .switching::view-transition-new(root) {z-index:1;animation:none;mix-blend-mode:normal}
-.switching::view-transition-old(root),.switching::view-transition-new(creases) {
-  z-index:2; mix-blend-mode:normal; transform-origin:50% 50%;
-  animation:paper-collapse 950ms cubic-bezier(.42,0,.3,1) both;
+.switching::view-transition-old(root) {
+  z-index:2;mix-blend-mode:normal;
+  animation:fold-page var(--fold-time) linear both;
 }
-.switching::view-transition-new(creases) {
-  animation-name:paper-collapse,crease-depth;
+@keyframes fold-page {
+  0% {clip-path:inset(0)}
+  6% {clip-path:inset(0 3%)}
+  17% {clip-path:inset(0 33.33%)}
+  32% {clip-path:inset(0 33.33%)}
+  38% {clip-path:inset(3% 33.33%)}
+  48.99% {opacity:1;clip-path:inset(33.33%)} 49%,68% {opacity:0;clip-path:inset(33.33%);transform:scale(1)}
+  100% {opacity:0;clip-path:inset(33.33%);transform:scale(0)}
 }
-@keyframes crease-depth {
-  0% {opacity:0}
-  32% {opacity:.78}
-  75% {opacity:1}
-  100% {opacity:0}
+::view-transition-group(fold-left),::view-transition-group(fold-right),
+::view-transition-group(fold-top),::view-transition-group(fold-bottom) {
+  animation:none;z-index:2;
 }
-@keyframes paper-collapse {
-  0% {
-    transform:perspective(140vmax) rotateX(0deg) rotateY(0deg) rotate(0deg) scale(1);
-    clip-path:polygon(0 0,32% 0,66% 0,100% 0,100% 35%,100% 68%,100% 100%,65% 100%,34% 100%,0 100%,0 67%,0 33%);
-  }
-  38% {
-    transform:perspective(140vmax) rotateX(14deg) rotateY(-18deg) rotate(-6deg) scale(.84,.78);
-    clip-path:polygon(8% 6%,32% 1%,61% 9%,97% 3%,91% 37%,99% 64%,88% 94%,62% 89%,32% 99%,1% 85%,9% 61%,2% 32%);
-  }
-  72% {
-    transform:perspective(140vmax) rotateX(-24deg) rotateY(32deg) rotate(13deg) scale(.46,.38);
-    clip-path:polygon(16% 22%,36% 0,58% 15%,85% 8%,100% 40%,84% 60%,89% 84%,59% 100%,33% 86%,8% 92%,1% 51%,12% 38%);
-  }
-  100% {
-    transform:perspective(140vmax) rotateX(54deg) rotateY(59deg) rotate(42deg) scale(0);
-    clip-path:polygon(22% 27%,37% 9%,58% 20%,79% 14%,94% 45%,77% 62%,82% 79%,57% 89%,38% 76%,15% 82%,9% 53%,18% 40%);
-  }
+::view-transition-group(fold-top),::view-transition-group(fold-bottom) {z-index:3}
+::view-transition-new(fold-left),::view-transition-new(fold-right),
+::view-transition-new(fold-top),::view-transition-new(fold-bottom) {
+  animation:turn-flap var(--fold-time) linear both;
+  mix-blend-mode:normal;transform-origin:var(--hinge);
+}
+::view-transition-new(fold-left) {--hinge:right center;--dir:1}
+::view-transition-new(fold-right) {--hinge:left center;--dir:-1}
+::view-transition-new(fold-top) {--hinge:center bottom;--dir:-1;animation-name:turn-end}
+::view-transition-new(fold-bottom) {--hinge:center top;--dir:1;animation-name:turn-end}
+@keyframes turn-flap {
+  0%,32% {clip-path:inset(0)}
+  38% {clip-path:inset(3% 0)}
+  49%,100% {clip-path:inset(33.33% 0)}
+  0%,16.99% {opacity:0;transform:rotateY(calc(var(--dir)*90deg))}
+  17% {opacity:1;filter:brightness(.5);transform:rotateY(calc(var(--dir)*90deg));animation-timing-function:ease-out}
+  34%,67.99% {opacity:1;filter:brightness(1);transform:rotateY(calc(var(--dir)*180deg))}
+  68%,100% {opacity:0;transform:rotateY(calc(var(--dir)*180deg))}
+}
+@keyframes turn-end {
+  0%,48.99% {opacity:0;transform:rotateX(calc(var(--dir)*90deg))}
+  49% {opacity:1;filter:brightness(.55);transform:rotateX(calc(var(--dir)*90deg));animation-timing-function:ease-out}
+  68% {opacity:1;filter:brightness(1);transform:rotateX(calc(var(--dir)*180deg));animation-timing-function:ease-in-out}
+  100% {opacity:0;transform:translateY(calc(var(--dir)*-50%)) rotateX(calc(var(--dir)*240deg)) scale(0)}
 }
 @media(prefers-reduced-motion:reduce){.cat-tail{animation:none}#theme-toggle svg{transition:none}}
 @media(max-width:360px){.site-header .container{padding-inline:12px}.site-header .logo{font-size:14px}}

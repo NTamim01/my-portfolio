@@ -33,9 +33,21 @@
             root.classList.add('switching');
             const transition = document.startViewTransition(() => {
               renderTheme();
-              root.classList.add('paper-fold');
+              // The back of each flap faces the viewer after it crosses 90 degrees.
+              const sheet = document.createElement('div');
+              sheet.className = 'fold-sheet';
+              sheet.setAttribute('aria-hidden', 'true');
+              for (const edge of ['left', 'right', 'top', 'bottom']) {
+                const flap = document.createElement('div');
+                flap.className = 'fold-' + edge;
+                sheet.append(flap);
+              }
+              document.body.append(sheet);
             });
-            transition.finished.finally(() => root.classList.remove('switching', 'paper-fold'));
+            transition.finished.finally(() => {
+              document.querySelector('.fold-sheet')?.remove();
+              root.classList.remove('switching');
+            });
           } else renderTheme();
           try { localStorage.setItem('portfolio-theme', choice); } catch {}
         });
@@ -45,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@32,500&amp;family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=paper-1" />
+  <link rel="stylesheet" href="style.css?v=fold-2" />
 </head>
 <body>
   <div class="intro-screen" hidden aria-hidden="true">
