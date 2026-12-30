@@ -1396,7 +1396,11 @@ h1, h2, h3, h4, .logo, .serif {
 }
 @media(max-width:650px){
  .logo {font-size:18px}
- .cover.container {padding-inline:4vw}
+ .cover.container {padding-inline:4vw; -webkit-text-size-adjust:100%; text-size-adjust:100%}
+ .cover figure {width:49%;margin:0 0 0 45%;padding:0}
+ .cover h1 {left:5%;top:0;font-size:7.45vw;white-space:nowrap}
+ .cover h1 span+span {margin-left:18.4vw}
+ .cover figcaption {font-size:4.69vw}
  .down {font-size:clamp(10px,2.5vw,13px);gap:4px}
  .down span {transform:scaleY(2)}
  .bio {display:block;margin-top:12vw}
