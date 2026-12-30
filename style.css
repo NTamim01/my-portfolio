@@ -1495,10 +1495,28 @@ main #projects, #projects ~ section {background:var(--bg)}
 /* Day and night modes */
 :root {color-scheme:dark}
 #theme-toggle {
-  width:40px; height:40px; display:grid; place-items:center;
-  color:var(--heading); border:1px solid var(--border); border-radius:50%;
+  --eye:#173c3b;
+  position:relative;width:78px;height:40px;flex:none;border-radius:40px;
+  border:1px solid #47998e;background:#102827;color:#fff;
 }
-#theme-toggle:hover {color:var(--accent);background:var(--highlight-bg)}
+#theme-toggle svg {
+  position:absolute;top:2px;left:2px;width:34px;height:34px;
+  background:var(--eye);border-radius:50%;transform:translateX(38px);
+  transition:transform .36s ease;
+}
+#theme-toggle::before {content:"ON";position:absolute;left:10px;top:0;line-height:38px;font:bold 11px/38px Arial;color:#77e5d1}
+[data-theme="light"] #theme-toggle {--eye:#fff;background:#d8e8e4;color:#090d0e;border-color:#92b2ac}
+[data-theme="light"] #theme-toggle svg {transform:none}
+[data-theme="light"] #theme-toggle::before {content:"OFF";left:auto;right:7px;color:#35534f}
+#theme-toggle:hover {border-color:var(--accent)}
+.cat-tail {transform-origin:24px 36px;animation:tail-sway 1.6s ease-in-out infinite alternate}
+@keyframes tail-sway {from{transform:rotate(-27deg)}to{transform:rotate(8deg)}}
+.switching::view-transition-old(root),.switching::view-transition-new(root) {animation:none;mix-blend-mode:normal}
+.switching::view-transition-old(root) {z-index:2;animation:close-theme .78s cubic-bezier(.65,0,.28,1) both}
+.switching::view-transition-new(root) {z-index:1}
+@keyframes close-theme {from{clip-path:circle(71% at center)}to{clip-path:circle(0% at center)}}
+@media(prefers-reduced-motion:reduce){.cat-tail{animation:none}#theme-toggle svg{transition:none}}
+@media(max-width:360px){.site-header .container{padding-inline:12px}.site-header .logo{font-size:14px}}
 #theme-toggle:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
 [data-theme="light"] .sun, [data-theme="dark"] .moon {display:none}
 :root[data-theme="light"] {color-scheme:light; --nav-text:#243a39}
